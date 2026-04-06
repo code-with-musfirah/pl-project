@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; background-color: #f8f9fa; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #343a40; color: white; }
+        .remove-btn { color: red; text-decoration: none; font-weight: bold; }
+        .stats { display: flex; gap: 20px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Seminar Enrollment Admin</h1>
+
+    <div class="stats">
+        <div class="stat-card"><strong>Chemistry:</strong> {{ counts['Chemistry'] }}/20</div>
+        <div class="stat-card"><strong>AI/Coding:</strong> {{ counts['AI_Coding'] }}/20</div>
+        <div class="stat-card"><strong>Marketing/Finance:</strong> {{ counts['Marketing_Finance'] }}/20</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Email Address</th>
+                <th>Seminar Enrolled</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.email }}</td>
+                <td>{{ student.seminar }}</td>
+                <td><a href="/remove/{{ student.email }}" class="remove-btn">Remove User</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/">← Back to Home</a>
+</body>
+</html>
